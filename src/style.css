@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: 56 189 248; /* sky-400 */
+    --accent-strong: 59 130 246; /* blue-500 */
+    --surface: 255 255 255;
+    --ink: 15 23 42;
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    color: rgb(var(--ink));
+    background:
+      radial-gradient(1100px 620px at 12% 0%, rgba(56, 189, 248, 0.22), transparent 58%),
+      radial-gradient(900px 520px at 88% 8%, rgba(59, 130, 246, 0.12), transparent 60%),
+      linear-gradient(to bottom, rgb(240 249 255), rgb(255 255 255));
+  }
+
+  ::selection {
+    background: rgba(56, 189, 248, 0.22);
+  }
+}
+
+@layer components {
+  .ui-glow {
+    box-shadow:
+      0 16px 40px -18px rgba(15, 23, 42, 0.22),
+      0 0 0 1px rgba(255, 255, 255, 0.55) inset,
+      0 0 0 1px rgba(56, 189, 248, 0.10);
+  }
+
+  .ui-glass {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .ui-glass-strong {
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-slate-200/70 bg-white/70 shadow-sm backdrop-blur-md;
+    @apply transition-shadow duration-200;
+  }
+
+  .ui-card:hover {
+    @apply shadow-md;
+  }
+
+  .ui-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3 shadow-sm;
+    @apply outline-none transition duration-200;
+    @apply focus:ring-2 focus:ring-sky-400/35 focus:border-sky-300;
+  }
+
+  .ui-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium;
+    @apply transition duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-sky-400/35;
+    @apply active:scale-[0.98];
+  }
+
+  .ui-btn-primary {
+    @apply ui-btn bg-gradient-to-b from-sky-500 to-blue-600 text-white shadow-sm;
+    @apply hover:from-sky-400 hover:to-blue-600 hover:shadow;
+  }
+
+  .ui-btn-secondary {
+    @apply ui-btn bg-white text-slate-700 border border-slate-200;
+    @apply hover:bg-slate-50;
+  }
+
+  .ui-btn-danger {
+    @apply ui-btn bg-red-600 text-white shadow-sm;
+    @apply hover:bg-red-700;
+  }
+
+  .ui-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.6) transparent;
+  }
+
+  .ui-scroll::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .ui-scroll::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.55);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .ui-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.6);
+    background-clip: padding-box;
+  }
+}
+
+/* Page / component transitions */
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.msg-enter-active,
+.msg-leave-active {
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.msg-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.msg-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-slide-enter-active,
+  .fade-slide-leave-active,
+  .msg-enter-active,
+  .msg-leave-active {
+    transition: none;
+  }
+}
